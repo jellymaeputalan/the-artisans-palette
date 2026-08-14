@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jeemelly Beauty Skincare</title>
+
+<style>
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff6fa;
+    color:#432d38;
+}
+
+button{
+    font-family:inherit;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:white;
+
+    padding:15px 5%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 3px 15px rgba(0,0,0,.12);
+}
+
+.logo{
+    text-align:center;
+}
+
+.logo h1{
+    font-family:Georgia,serif;
+    font-style:italic;
+    color:#a62d68;
+    font-size:30px;
+}
+
+.logo span{
+    font-size:9px;
+    letter-spacing:6px;
+    color:#654957;
+}
+
+nav{
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+nav a{
+    text-decoration:none;
+    color:#543c48;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#b52f6d;
+}
+
+.login-small{
+    border:0;
+    background:#b52f6d;
+    color:white;
+    padding:10px 18px;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+/* =====================================================
+   HOME
+===================================================== */
+
+.hero{
+    min-height:650px;
+    margin:20px;
+
+    border-radius:35px;
+
+    position:relative;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+
+    padding:8%;
+
+    background-size:cover;
+    background-position:center;
+
+    animation:heroMove 15s infinite alternate ease-in-out;
+}
+
+@keyframes heroMove{
+
+    0%{
+        background-image:
+        url("https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1800&q=80");
+        background-position:left center;
+    }
+
+    50%{
+        background-image:
+        url("https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1800&q=80");
+        background-position:center center;
+    }
+
+    100%{
+        background-image:
+        url("https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1800&q=80");
+        background-position:right center;
+    }
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,239,247,.78);
+}
+
+.hero-content{
+    position:relative;
+    max-width:650px;
+}
+
+.hero-content h2{
+    font-family:Georgia,serif;
+    font-size:58px;
+    line-height:1.1;
+    color:#38232e;
+}
+
+.hero-content p{
+    font-size:18px;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+.hero-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:15px 30px;
+
+    background:#b52f6d;
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:30px;
+}
+
+.hero-btn:hover{
+    background:#76204d;
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+section{
+    padding:70px 7%;
+}
+
+.section-title{
+    text-align:center;
+    font-family:Georgia,serif;
+    color:#76204d;
+    font-size:40px;
+}
+
+.section-subtitle{
+    text-align:center;
+    margin:10px auto 35px;
+    color:#765565;
+}
+
+/* =====================================================
+   FEATURED
+===================================================== */
+
+.featured{
+    background:white;
+}
+
+.featured-box{
+    max-width:1000px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.feature-card{
+    background:#fff5f9;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-card .icon{
+    font-size:45px;
+}
+
+.feature-card h3{
+    color:#76204d;
+    margin:15px 0 10px;
+}
+
+/* =====================================================
+   PRODUCTS
+===================================================== */
+
+.products-section{
+    background:#fff8fb;
+}
+
+.categories{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.category-btn{
+    padding:10px 20px;
+    margin:5px;
+
+    border:1px solid #b52f6d;
+    background:white;
+
+    color:#b52f6d;
+
+    border-radius:25px;
+
+    cursor:pointer;
+}
+
+.category-btn.active,
+.category-btn:hover{
+    background:#b52f6d;
+    color:white;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.product{
+    background:white;
+
+    border-radius:22px;
+    overflow:hidden;
+
+    box-shadow:0 7px 25px rgba(118,32,77,.12);
+
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-8px);
+}
+
+.product img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:18px;
+}
+
+.product-category{
+    color:#a76b83;
+    font-size:13px;
+}
+
+.product-info h3{
+    margin:7px 0;
+    color:#76204d;
+}
+
+.product-price{
+    color:#b52f6d;
+    font-size:20px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.add-cart{
+    width:100%;
+
+    padding:12px;
+
+    border:0;
+    border-radius:25px;
+
+    background:#b52f6d;
+    color:white;
+
+    cursor:pointer;
+}
+
+.add-cart:hover{
+    background:#76204d;
+}
+
+/* =====================================================
+   CART BUTTON
+===================================================== */
+
+.cart-button{
+    position:fixed;
+
+    right:22px;
+    bottom:25px;
+
+    z-index:2000;
+
+    border:0;
+
+    background:#76204d;
+    color:white;
+
+    padding:16px 22px;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    box-shadow:0 7px 25px rgba(0,0,0,.3);
+
+    font-weight:bold;
+}
+
+.cart-count{
+    display:inline-block;
+
+    background:#ffb6d3;
+    color:#76204d;
+
+    padding:3px 8px;
+
+    border-radius:50%;
+
+    margin-left:5px;
+}
+
+/* =====================================================
+   SIDE CART
+===================================================== */
+
+.cart-panel{
+    position:fixed;
+
+    top:0;
+    right:-430px;
+
+    width:410px;
+    max-width:95%;
+
+    height:100vh;
+
+    background:white;
+
+    z-index:3000;
+
+    padding:25px;
+
+    box-shadow:-10px 0 30px rgba(0,0,0,.2);
+
+    transition:.4s;
+
+    overflow-y:auto;
+}
+
+.cart-panel.open{
+    right:0;
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    border-bottom:1px solid #eee;
+
+    padding-bottom:15px;
+}
+
+.cart-header h2{
+    color:#76204d;
+}
+
+.close-btn{
+    border:0;
+
+    background:#f4dce7;
+
+    width:35px;
+    height:35px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+}
+
+.cart-item{
+    display:flex;
+    gap:12px;
+
+    padding:15px 0;
+
+    border-bottom:1px solid #eee;
+}
+
+.cart-item img{
+    width:70px;
+    height:70px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+}
+
+.cart-item-info{
+    flex:1;
+}
+
+.cart-item-info h4{
+    color:#76204d;
+}
+
+.cart-item-price{
+    color:#b52f6d;
+    margin-top:5px;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    margin-top:8px;
+}
+
+.quantity button{
+    width:26px;
+    height:26px;
+
+    border:0;
+
+    background:#f2d9e5;
+
+    border-radius:5px;
+
+    cursor:pointer;
+}
+
+.remove{
+    margin-left:5px;
+    color:#b52f6d;
+}
+
+.cart-total{
+    margin-top:25px;
+
+    font-size:21px;
+    font-weight:bold;
+
+    color:#76204d;
+}
+
+.checkout-btn{
+    width:100%;
+
+    margin-top:15px;
+
+    padding:14px;
+
+    border:0;
+
+    border-radius:25px;
+
+    background:#b52f6d;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.checkout-btn:hover{
+    background:#76204d;
+}
+
+/* =====================================================
+   ABOUT US
+===================================================== */
+
+.about{
+    background:white;
+}
+
+.about-text{
+    max-width:900px;
+    margin:auto;
+
+    text-align:center;
+
+    line-height:1.9;
+}
+
+.owners{
+    max-width:850px;
+
+    margin:45px auto 0;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+}
+
+.owner{
+    background:#fff5f9;
+
+    border-radius:25px;
+
+    padding:30px;
+
+    text-align:center;
+}
+
+.owner img{
+    width:180px;
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:6px solid white;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.owner h3{
+    margin-top:15px;
+
+    color:#76204d;
+
+    font-family:Georgia,serif;
+
+    font-size:24px;
+}
+
+/* =====================================================
+   BENEFITS
+===================================================== */
+
+.benefits{
+    background:#f8dce8;
+}
+
+.benefit-grid{
+    max-width:1000px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+}
+
+.benefit{
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+}
+
+.benefit h3{
+    color:#76204d;
+
+    margin:10px 0;
+}
+
+/* =====================================================
+   TRACK ORDER
+===================================================== */
+
+.track-section{
+    background:white;
+}
+
+.track-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.track-card{
+    background:#fff5f9;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.track-number{
+    color:#76204d;
+
+    font-size:21px;
+
+    font-weight:bold;
+}
+
+.status{
+    display:inline-block;
+
+    margin:15px 0;
+
+    padding:8px 17px;
+
+    background:#dff3e4;
+
+    color:#26733c;
+
+    border-radius:20px;
+}
+
+.progress{
+    height:10px;
+
+    background:#ddd;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin:20px 0;
+}
+
+.progress-bar{
+    width:35%;
+
+    height:100%;
+
+    background:#b52f6d;
+}
+
+/* =====================================================
+   HISTORY
+===================================================== */
+
+.history-section{
+    background:#fff8fb;
+}
+
+.history-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.order-card{
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+}
+
+.order-card h3{
+    color:#76204d;
+}
+
+.order-total{
+    color:#b52f6d;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    margin-top:10px;
+}
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact{
+    background:#f7dce8;
+}
+
+.contact-grid{
+    max-width:900px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:25px;
+}
+
+.contact-card{
+    background:white;
+
+    padding:30px;
+
+    border-radius:22px;
+}
+
+.contact-card h3{
+    color:#76204d;
+
+    margin-bottom:15px;
+}
+
+.contact-card p{
+    margin:10px 0;
+}
+
+.contact-card a{
+    color:#b52f6d;
+
+    text-decoration:none;
+}
+
+/* =====================================================
+   LOGIN / SIGN UP MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(40,20,30,.75);
+
+    z-index:5000;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.auth-box{
+    width:430px;
+    max-width:100%;
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:35px;
+
+    box-shadow:0 15px 50px rgba(0,0,0,.3);
+}
+
+.auth-logo{
+    text-align:center;
+
+    font-family:Georgia,serif;
+
+    font-style:italic;
+
+    font-size:34px;
+
+    color:#a62d68;
+}
+
+.auth-box h2{
+    text-align:center;
+
+    color:#76204d;
+
+    margin:20px 0;
+}
+
+.auth-box input{
+    width:100%;
+
+    padding:13px;
+
+    margin:7px 0;
+
+    border:1px solid #e2c3d3;
+
+    border-radius:12px;
+
+    outline:none;
+}
+
+.auth-box input:focus{
+    border-color:#b52f6d;
+}
+
+.auth-submit{
+    width:100%;
+
+    padding:14px;
+
+    border:0;
+
+    border-radius:25px;
+
+    background:#b52f6d;
+
+    color:white;
+
+    cursor:pointer;
+
+    margin-top:10px;
+}
+
+.switch-auth{
+    text-align:center;
+
+    margin-top:15px;
+
+    color:#b52f6d;
+
+    cursor:pointer;
+}
+
+.demo-account{
+    background:#fff2f7;
+
+    padding:13px;
+
+    border-radius:12px;
+
+    margin-top:18px;
+
+    font-size:13px;
+}
+
+.auth-close{
+    float:right;
+
+    border:0;
+
+    background:#f4dce7;
+
+    width:32px;
+    height:32px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+}
+
+/* =====================================================
+   CHECKOUT MODAL
+===================================================== */
+
+.checkout-box{
+    width:470px;
+    max-width:100%;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+}
+
+.checkout-box h2{
+    color:#76204d;
+
+    margin-bottom:15px;
+}
+
+.checkout-box input,
+.checkout-box textarea,
+.checkout-box select{
+    width:100%;
+
+    padding:13px;
+
+    margin:7px 0;
+
+    border:1px solid #e2c3d3;
+
+    border-radius:10px;
+}
+
+.checkout-box textarea{
+    height:100px;
+}
+
+.confirm-order{
+    width:100%;
+
+    padding:14px;
+
+    border:0;
+
+    border-radius:25px;
+
+    background:#b52f6d;
+
+    color:white;
+
+    cursor:pointer;
+
+    margin-top:12px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+    background:#3a2630;
+
+    color:white;
+
+    text-align:center;
+
+    padding:35px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1000px){
+
+    .products{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .benefit-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:750px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h2{
+        font-size:42px;
+    }
+
+    .featured-box{
+        grid-template-columns:1fr;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .owners{
+        grid-template-columns:1fr;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .benefit-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        margin:8px;
+        min-height:550px;
+        padding:30px;
+    }
+
+    .hero-content h2{
+        font-size:36px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+<div class="logo">
+
+<h1>Jeemelly Beauty</h1>
+
+<span>SKINCARE</span>
+
+</div>
+
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#featured">Featured</a>
+
+<a href="#products">Products</a>
+
+<a href="#about">About Us</a>
+
+<a href="#benefits">Benefits</a>
+
+<a href="#track">Track Order</a>
+
+<a href="#history">History</a>
+
+<a href="#contact">Contact</a>
+
+<button
+class="login-small"
+onclick="openLogin()">
+
+Login / Sign Up
+
+</button>
+
+</nav>
+
+</header>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section
+id="home"
+class="hero">
+
+<div class="hero-content">
+
+<h2>
+Gentle Care.<br>
+Natural Glow.
+</h2>
+
+<p>
+
+Welcome to
+<b>Jeemelly Beauty Skincare</b> —
+your simple and beautiful destination
+for everyday skincare and self-care.
+
+</p>
+
+<a
+href="#products"
+class="hero-btn">
+
+Shop Skincare →
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FEATURED PRODUCTS / INTRODUCTION
+===================================================== -->
+
+<section
+id="featured"
+class="featured">
+
+<h2 class="section-title">
+✨ Welcome to Jeemelly Beauty
+</h2>
+
+<p class="section-subtitle">
+
+Simple skincare made for your everyday
+beauty routine.
+
+</p>
+
+
+<div class="featured-box">
+
+
+<div class="feature-card">
+
+<div class="icon">
+🌸
+</div>
+
+<h3>
+Gentle Care
+</h3>
+
+<p>
+Products selected for a simple,
+comfortable skincare routine.
+</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<div class="icon">
+✨
+</div>
+
+<h3>
+Natural Glow
+</h3>
+
+<p>
+Build a skincare routine that helps
+you feel fresh and confident.
+</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<div class="icon">
+💗
+</div>
+
+<h3>
+Easy Shopping
+</h3>
+
+<p>
+Browse, add to cart and order
+your favorite beauty products.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
+<section
+id="products"
+class="products-section">
+
+<h2 class="section-title">
+🛍️ Our Skincare Collection
+</h2>
+
+<p class="section-subtitle">
+
+Choose from our Soap, Face and Body collections.
+
+</p>
+
+
+<div class="categories">
+
+<button
+class="category-btn active"
+onclick="filterProducts('All',this)">
+All
+</button>
+
+<button
+class="category-btn"
+onclick="filterProducts('Soap',this)">
+🧼 Soap
+</button>
+
+<button
+class="category-btn"
+onclick="filterProducts('Face',this)">
+✨ Face
+</button>
+
+<button
+class="category-btn"
+onclick="filterProducts('Body',this)">
+🧴 Body
+</button>
+
+</div>
+
+
+<div
+id="productList"
+class="products">
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT US
+===================================================== -->
+
+<section
+id="about"
+class="about">
+
+<h2 class="section-title">
+♡ About Us
+</h2>
+
+<p class="section-subtitle">
+Our story and concept
+</p>
+
+
+<div class="about-text">
+
+<p>
+
+<b>Jeemelly Beauty Skincare</b> was
+created from a simple concept:
+beauty care should be easy,
+gentle and enjoyable.
+
+</p>
+
+<br>
+
+<p>
+
+Our business combines skincare,
+beauty and convenient online
+shopping in one place. We want
+customers to discover products
+that fit naturally into their
+everyday self-care routine.
+
+</p>
+
+<br>
+
+<p>
+
+The name <b>Jeemelly</b> represents
+the collaboration of our two owners,
+who share the goal of creating a
+beautiful and accessible skincare
+experience.
+
+</p>
+
+</div>
+
+
+<div class="owners">
+
+
+<div class="owner">
+
+<img
+src=https://cdn.phototourl.com/free/2026-08-13-6d59437e-2948-4ec2-b294-6c2ae98e8688.jpg
+alt="Jeem Dagandara"
+onerror="
+this.src='https://via.placeholder.com/300x300/f7dce8/76204d?text=Jeem+Dagandara'
+">
+
+<h3>
+Jeem Dagandara
+</h3>
+
+<p>
+Co-Owner & Founder
+</p>
+
+</div>
+
+
+<div class="owner">
+
+<img
+src=https://cdn.phototourl.com/free/2026-08-13-2c7ae100-8b7d-4cb7-bd69-de80df3567a9.jpg
+alt="Jelly Mae Putalan"
+onerror="
+this.src='https://via.placeholder.com/300x300/f7dce8/76204d?text=Jelly+Mae+Putalan'
+">
+
+<h3>
+Jelly Mae Putalan
+</h3>
+
+<p>
+Co-Owner & Founder
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     BENEFITS / SERVICES
+===================================================== -->
+
+<section
+id="benefits"
+class="benefits">
+
+<h2 class="section-title">
+💗 Beauty Benefits
+</h2>
+
+<p class="section-subtitle">
+Why choose Jeemelly Beauty Skincare?
+</p>
+
+
+<div class="benefit-grid">
+
+
+<div class="benefit">
+
+<div style="font-size:40px;">
+🧼
+</div>
+
+<h3>
+Cleansing
+</h3>
+
+<p>
+Helps keep your daily skincare
+routine fresh and simple.
+</p>
+
+</div>
+
+
+<div class="benefit">
+
+<div style="font-size:40px;">
+💧
+</div>
+
+<h3>
+Hydration
+</h3>
+
+<p>
+Body and face products designed
+for a moisturized feeling.
+</p>
+
+</div>
+
+
+<div class="benefit">
+
+<div style="font-size:40px;">
+✨
+</div>
+
+<h3>
+Self-Care
+</h3>
+
+<p>
+Turn your everyday routine into
+a relaxing self-care moment.
+</p>
+
+</div>
+
+
+<div class="benefit">
+
+<div style="font-size:40px;">
+📦
+</div>
+
+<h3>
+Easy Ordering
+</h3>
+
+<p>
+Add products to your cart and
+checkout after logging in.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     TRACK ORDER
+===================================================== -->
+
+<section
+id="track"
+class="track-section">
+
+<h2 class="section-title">
+🚚 Track Order
+</h2>
+
+<p class="section-subtitle">
+Track your current order.
+</p>
+
+
+<div
+id="trackContainer"
+class="track-container">
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     HISTORY
+===================================================== -->
+
+<section
+id="history"
+class="history-section">
+
+<h2 class="section-title">
+📦 Order History
+</h2>
+
+<p class="section-subtitle">
+Your orders from this login session.
+</p>
+
+
+<div
+id="historyContainer"
+class="history-container">
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section
+id="contact"
+class="contact">
+
+<h2 class="section-title">
+📞 Contact Us
+</h2>
+
+<p class="section-subtitle">
+We'd love to hear from you.
+</p>
+
+
+<div class="contact-grid">
+
+
+<div class="contact-card">
+
+<h3>
+Contact Information
+</h3>
+
+<p>
+📍 Philippines
+</p>
+
+<p>
+📱 09XX-XXX-XXXX
+</p>
+
+<p>
+📧 jeemellybeauty@gmail.com
+</p>
+
+<p>
+🕘 Monday - Saturday
+</p>
+
+</div>
+
+
+<div class="contact-card">
+
+<h3>
+Follow Us
+</h3>
+
+<p>
+📘
+<a href="#">
+Facebook — Jeemelly Beauty
+</a>
+</p>
+
+<p>
+📸
+<a href="#">
+Instagram — @jeemellybeauty
+</a>
+</p>
+
+<p>
+🎵
+<a href="#">
+TikTok — @jeemellybeauty
+</a>
+</p>
+
+<p>
+💬
+<a href="#">
+Messenger — Jeemelly Beauty
+</a>
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<h2>
+Jeemelly Beauty Skincare
+</h2>
+
+<p>
+Gentle care for your natural glow 💗
+</p>
+
+<br>
+
+<p>
+© 2026 Jeemelly Beauty. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- =====================================================
+     CART BUTTON
+===================================================== -->
+
+<button
+class="cart-button"
+onclick="openCart()">
+
+🛒 My Cart
+
+<span
+id="cartCount"
+class="cart-count">
+
+0
+
+</span>
+
+</button>
+
+
+<!-- =====================================================
+     CART PANEL
+===================================================== -->
+
+<div
+id="cartPanel"
+class="cart-panel">
+
+
+<div class="cart-header">
+
+<h2>
+🛒 Shopping Cart
+</h2>
+
+<button
+class="close-btn"
+onclick="closeCart()">
+
+✕
+
+</button>
+
+</div>
+
+
+<div
+id="cartItems">
+</div>
+
+
+<div class="cart-total">
+
+Total:
+₱<span id="cartTotal">0</span>
+
+</div>
+
+
+<button
+class="checkout-btn"
+onclick="checkout()">
+
+CHECKOUT →
+
+</button>
+
+</div>
+
+
+<!-- =====================================================
+     LOGIN / SIGN UP MODAL
+===================================================== -->
+
+<div
+id="authModal"
+class="modal">
+
+
+<div class="auth-box">
+
+
+<button
+class="auth-close"
+onclick="closeLogin()">
+
+✕
+
+</button>
+
+
+<div class="auth-logo">
+Jeemelly Beauty
+</div>
+
+
+<h2 id="authTitle">
+Customer Login
+</h2>
+
+
+<!-- LOGIN FORM -->
+
+<div id="loginForm">
+
+
+<input
+id="loginUsername"
+value="Jeemelly Beauty Skincare"
+placeholder="Username">
+
+
+<input
+id="loginPassword"
+type="password"
+value="jeemellyskincare"
+placeholder="Password">
+
+
+<button
+class="auth-submit"
+onclick="loginCustomer()">
+
+LOGIN
+
+</button>
+
+
+<div class="demo-account">
+
+<b>Demo Account</b>
+
+<br><br>
+
+Username:
+<b>Jeemelly Beauty Skincare</b>
+
+<br>
+
+Password:
+<b>jeemellyskincare</b>
+
+</div>
+
+
+<p
+class="switch-auth"
+onclick="showSignup()">
+
+Don't have an account?
+<b>Sign Up</b>
+
+</p>
+
+</div>
+
+
+<!-- SIGN UP FORM -->
+
+<div
+id="signupForm"
+style="display:none;">
+
+
+<input
+id="signupName"
+placeholder="Full Name">
+
+
+<input
+id="signupUsername"
+placeholder="Create Username">
+
+
+<input
+id="signupPassword"
+type="password"
+placeholder="Create Password">
+
+
+<input
+id="signupConfirm"
+type="password"
+placeholder="Confirm Password">
+
+
+<button
+class="auth-submit"
+onclick="signupCustomer()">
+
+CREATE ACCOUNT
+
+</button>
+
+
+<p
+class="switch-auth"
+onclick="showLogin()">
+
+Already have an account?
+<b>Login</b>
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     CHECKOUT MODAL
+===================================================== -->
+
+<div
+id="checkoutModal"
+class="modal">
+
+
+<div class="checkout-box">
+
+
+<button
+class="auth-close"
+onclick="closeCheckout()">
+
+✕
+
+</button>
+
+
+<h2>
+💗 Checkout
+</h2>
+
+
+<p>
+Please enter your delivery information.
+</p>
+
+
+<input
+id="customerName"
+placeholder="Full Name">
+
+
+<input
+id="customerPhone"
+placeholder="Phone Number">
+
+
+<textarea
+id="customerAddress"
+placeholder="Complete Delivery Address">
+</textarea>
+
+
+<select id="paymentMethod">
+
+<option value="">
+Select Payment Method
+</option>
+
+<option>
+Cash on Delivery
+</option>
+
+<option>
+GCash
+</option>
+
+<option>
+Bank Transfer
+</option>
+
+</select>
+
+
+<button
+class="confirm-order"
+onclick="placeOrder()">
+
+PLACE ORDER
+
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   PRODUCT DATA
+===================================================== */
+
+const products = [
+
+{
+id:1,
+name:"Rose Glow Soap",
+category:"Soap",
+price:149,
+image:"https://images.unsplash.com/photo-1607006344380-b6775a0824b7?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:2,
+name:"Honey Milk Soap",
+category:"Soap",
+price:159,
+image:"https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:3,
+name:"Gentle Facial Cleanser",
+category:"Face",
+price:299,
+image:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:4,
+name:"Hydrating Face Serum",
+category:"Face",
+price:399,
+image:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:5,
+name:"Daily Face Moisturizer",
+category:"Face",
+price:349,
+image:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:6,
+name:"Body Glow Lotion",
+category:"Body",
+price:329,
+image:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:7,
+name:"Vanilla Body Scrub",
+category:"Body",
+price:279,
+image:"https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:8,
+name:"Coconut Body Wash",
+category:"Body",
+price:249,
+image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:9,
+name:"Lip Care Balm",
+category:"Face",
+price:129,
+image:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:10,
+name:"Body Butter Cream",
+category:"Body",
+price:379,
+image:"https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=700&q=80"
+}
+
+];
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+let cart = [];
+
+
+/* =====================================================
+   LOGIN STATE
+===================================================== */
+
+let loggedIn =
+sessionStorage.getItem("jeemellyLoggedIn") === "true";
+
+
+/* =====================================================
+   DISPLAY PRODUCTS
+===================================================== */
+
+function displayProducts(category="All"){
+
+    const list =
+    category === "All"
+    ? products
+    : products.filter(
+        product => product.category === category
+      );
+
+    document.getElementById("productList").innerHTML =
+
+    list.map(product => `
+
+        <div class="product">
+
+            <img
+            src="${product.image}"
+            alt="${product.name}"
+            >
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    ${product.category}
+                </div>
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <div class="product-price">
+                    ₱${product.price}
+                </div>
+
+                <button
+                class="add-cart"
+                onclick="addToCart(${product.id})">
+
+                    🛒 Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =====================================================
+   FILTER PRODUCTS
+===================================================== */
+
+function filterProducts(category,button){
+
+    document
+    .querySelectorAll(".category-btn")
+    .forEach(btn =>
+        btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    displayProducts(category);
+
+}
+
+
+/* =====================================================
+   ADD TO CART
+===================================================== */
+
+function addToCart(id){
+
+    const product =
+    products.find(
+        item => item.id === id
+    );
+
+    const existing =
+    cart.find(
+        item => item.id === id
+    );
+
+    if(existing){
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+
+            ...product,
+
+            quantity:1
+
+        });
+
+    }
+
+    updateCart();
+
+    openCart();
+
+}
+
+
+/* =====================================================
+   UPDATE CART
+===================================================== */
+
+function updateCart(){
+
+    const cartItems =
+    document.getElementById("cartItems");
+
+    let total = 0;
+
+    let count = 0;
+
+
+    cart.forEach(item => {
+
+        total +=
+        item.price * item.quantity;
+
+        count +=
+        item.quantity;
+
+    });
+
+
+    document.getElementById("cartCount")
+    .textContent = count;
+
+
+    document.getElementById("cartTotal")
+    .textContent =
+    total.toLocaleString();
+
+
+    if(cart.length === 0){
+
+        cartItems.innerHTML = `
+
+            <div style="
+                text-align:center;
+                padding:50px 10px;
+            ">
+
+                <h3>
+                    🛍️ Your cart is empty
+                </h3>
+
+                <p style="margin-top:10px;">
+                    Add some skincare products!
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    cartItems.innerHTML =
+
+    cart.map(item => `
+
+        <div class="cart-item">
+
+            <img
+            src="${item.image}"
+            alt="${item.name}"
+            >
+
+            <div class="cart-item-info">
+
+                <h4>
+                    ${item.name}
+                </h4>
+
+                <div class="cart-item-price">
+                    ₱${item.price}
+                </div>
+
+                <div class="quantity">
+
+                    <button
+                    onclick="changeQuantity(${item.id},-1)">
+                    −
+                    </button>
+
+                    <span>
+                        ${item.quantity}
+                    </span>
+
+                    <button
+                    onclick="changeQuantity(${item.id},1)">
+                    +
+                    </button>
+
+                    <button
+                    class="remove"
+                    onclick="removeItem(${item.id})">
+                    🗑️
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =====================================================
+   CHANGE QUANTITY
+===================================================== */
+
+function changeQuantity(id,amount){
+
+    const item =
+    cart.find(
+        product => product.id === id
+    );
+
+    if(!item) return;
+
+
+    item.quantity += amount;
+
+
+    if(item.quantity <= 0){
+
+        cart =
+        cart.filter(
+            product => product.id !== id
+        );
+
+    }
+
+
+    updateCart();
+
+}
+
+
+/* =====================================================
+   REMOVE ITEM
+===================================================== */
+
+function removeItem(id){
+
+    cart =
+    cart.filter(
+        item => item.id !== id
+    );
+
+    updateCart();
+
+}
+
+
+/* =====================================================
+   CART OPEN / CLOSE
+===================================================== */
+
+function openCart(){
+
+    document
+    .getElementById("cartPanel")
+    .classList.add("open");
+
+}
+
+function closeCart(){
+
+    document
+    .getElementById("cartPanel")
+    .classList.remove("open");
+
+}
+
+
+/* =====================================================
+   LOGIN MODAL
+===================================================== */
+
+function openLogin(){
+
+    document
+    .getElementById("authModal")
+    .classList.add("show");
+
+}
+
+function closeLogin(){
+
+    document
+    .getElementById("authModal")
+    .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   LOGIN / SIGNUP SWITCH
+===================================================== */
+
+function showSignup(){
+
+    document.getElementById("loginForm")
+    .style.display="none";
+
+    document.getElementById("signupForm")
+    .style.display="block";
+
+    document.getElementById("authTitle")
+    .textContent="Create Customer Account";
+
+}
+
+
+function showLogin(){
+
+    document.getElementById("signupForm")
+    .style.display="none";
+
+    document.getElementById("loginForm")
+    .style.display="block";
+
+    document.getElementById("authTitle")
+    .textContent="Customer Login";
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function loginCustomer(){
+
+    const username =
+    document
+    .getElementById("loginUsername")
+    .value
+    .trim();
+
+    const password =
+    document
+    .getElementById("loginPassword")
+    .value;
+
+
+    /*
+       DEFAULT ACCOUNT
+    */
+
+    if(
+        username === "Jeemelly Beauty Skincare"
+        &&
+        password === "jeemellyskincare"
+    ){
+
+        loggedIn = true;
+
+        sessionStorage.setItem(
+            "jeemellyLoggedIn",
+            "true"
+        );
+
+
+        /*
+           IMPORTANT:
+           Start a fresh history if there
+           isn't one for this login session.
+        */
+
+        if(
+            !sessionStorage.getItem(
+                "jeemellyHistory"
+            )
+        ){
+
+            sessionStorage.setItem(
+                "jeemellyHistory",
+                JSON.stringify([])
+            );
+
+        }
+
+
+        closeLogin();
+
+        alert(
+            "Welcome to Jeemelly Beauty Skincare! 💗"
+        );
+
+        displayHistory();
+
+        displayTrack();
+
+        return;
+
+    }
+
+
+    /*
+       CHECK SIGN-UP ACCOUNT
+    */
+
+    const savedUsername =
+    sessionStorage.getItem(
+        "signupUsername"
+    );
+
+    const savedPassword =
+    sessionStorage.getItem(
+        "signupPassword"
+    );
+
+
+    if(
+        username === savedUsername
+        &&
+        password === savedPassword
+    ){
+
+        loggedIn = true;
+
+        sessionStorage.setItem(
+            "jeemellyLoggedIn",
+            "true"
+        );
+
+
+        sessionStorage.setItem(
+            "jeemellyHistory",
+            JSON.stringify([])
+        );
+
+
+        sessionStorage.removeItem(
+            "jeemellyTrack"
+        );
+
+
+        closeLogin();
+
+        alert(
+            "Login successful! Welcome 💗"
+        );
+
+        displayHistory();
+
+        displayTrack();
+
+        return;
+
+    }
+
+
+    alert(
+        "Incorrect username or password."
+    );
+
+}
+
+
+/* =====================================================
+   SIGN UP
+===================================================== */
+
+function signupCustomer(){
+
+    const name =
+    document
+    .getElementById("signupName")
+    .value
+    .trim();
+
+    const username =
+    document
+    .getElementById("signupUsername")
+    .value
+    .trim();
+
+    const password =
+    document
+    .getElementById("signupPassword")
+    .value;
+
+    const confirm =
+    document
+    .getElementById("signupConfirm")
+    .value;
+
+
+    if(
+        !name ||
+        !username ||
+        !password ||
+        !confirm
+    ){
+
+        alert(
+            "Please complete all fields."
+        );
+
+        return;
+
+    }
+
+
+    if(password !== confirm){
+
+        alert(
+            "Passwords do not match."
+        );
+
+        return;
+
+    }
+
+
+    sessionStorage.setItem(
+        "signupName",
+        name
+    );
+
+    sessionStorage.setItem(
+        "signupUsername",
+        username
+    );
+
+    sessionStorage.setItem(
+        "signupPassword",
+        password
+    );
+
+
+    /*
+       Automatically login after signup
+    */
+
+    loggedIn = true;
+
+    sessionStorage.setItem(
+        "jeemellyLoggedIn",
+        "true"
+    );
+
+    sessionStorage.setItem(
+        "jeemellyHistory",
+        JSON.stringify([])
+    );
+
+    sessionStorage.removeItem(
+        "jeemellyTrack"
+    );
+
+
+    closeLogin();
+
+    alert(
+        "Account created successfully! 💗"
+    );
+
+    displayHistory();
+
+    displayTrack();
+
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function checkout(){
+
+    /*
+       CUSTOMER CAN SHOP WITHOUT LOGIN,
+       BUT CANNOT CHECKOUT.
+    */
+
+    if(!loggedIn){
+
+        alert(
+            "You can shop and add products to your cart, " +
+            "but you must LOGIN or SIGN UP before checkout."
+        );
+
+        openLogin();
+
+        return;
+
+    }
+
+
+    if(cart.length === 0){
+
+        alert(
+            "Your cart is empty."
+        );
+
+        return;
+
+    }
+
+
+    document
+    .getElementById("checkoutModal")
+    .classList.add("show");
+
+}
+
+
+/* =====================================================
+   CLOSE CHECKOUT
+===================================================== */
+
+function closeCheckout(){
+
+    document
+    .getElementById("checkoutModal")
+    .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   PLACE ORDER
+===================================================== */
+
+function placeOrder(){
+
+    if(!loggedIn){
+
+        alert(
+            "Please login first."
+        );
+
+        closeCheckout();
+
+        openLogin();
+
+        return;
+
+    }
+
+
+    if(cart.length === 0){
+
+        alert(
+            "Your cart is empty."
+        );
+
+        return;
+
+    }
+
+
+    const name =
+    document
+    .getElementById("customerName")
+    .value
+    .trim();
+
+    const phone =
+    document
+    .getElementById("customerPhone")
+    .value
+    .trim();
+
+    const address =
+    document
+    .getElementById("customerAddress")
+    .value
+    .trim();
+
+    const payment =
+    document
+    .getElementById("paymentMethod")
+    .value;
+
+
+    if(
+        !name ||
+        !phone ||
+        !address ||
+        !payment
+    ){
+
+        alert(
+            "Please complete all checkout information."
+        );
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+
+    cart.forEach(item => {
+
+        total +=
+        item.price * item.quantity;
+
+    });
+
+
+    const order = {
+
+        orderNumber:
+        "JB-" +
+        Date.now(),
+
+        customer:
+        name,
+
+        phone:
+        phone,
+
+        address:
+        address,
+
+        payment:
+        payment,
+
+        items:
+        JSON.parse(
+            JSON.stringify(cart)
+        ),
+
+        total:
+        total,
+
+        date:
+        new Date().toLocaleString(),
+
+        status:
+        "Order Received"
+
+    };
+
+
+    /*
+       SAVE HISTORY IN SESSION STORAGE
+       ONLY.
+    */
+
+    let history =
+    JSON.parse(
+        sessionStorage.getItem(
+            "jeemellyHistory"
+        )
+    ) || [];
+
+
+    history.push(order);
+
+
+    sessionStorage.setItem(
+        "jeemellyHistory",
+        JSON.stringify(history)
+    );
+
+
+    /*
+       SAVE CURRENT TRACKING ORDER
+    */
+
+    sessionStorage.setItem(
+        "jeemellyTrack",
+        JSON.stringify(order)
+    );
+
+
+    /*
+       CLEAR CART AFTER ORDER
+    */
+
+    cart = [];
+
+    updateCart();
+
+
+    /*
+       REFRESH HISTORY / TRACKING
+    */
+
+    displayHistory();
+
+    displayTrack();
+
+
+    /*
+       CLOSE MODAL
+    */
+
+    closeCheckout();
+
+    closeCart();
+
+
+    /*
+       CLEAR FORM
+    */
+
+    document.getElementById(
+        "customerName"
+    ).value="";
+
+    document.getElementById(
+        "customerPhone"
+    ).value="";
+
+    document.getElementById(
+        "customerAddress"
+    ).value="";
+
+    document.getElementById(
+        "paymentMethod"
+    ).value="";
+
+
+    alert(
+
+        "🎉 Order successfully placed!\n\n" +
+
+        "Order Number: " +
+        order.orderNumber
+
+    );
+
+}
+
+
+/* =====================================================
+   DISPLAY HISTORY
+===================================================== */
+
+function displayHistory(){
+
+    const container =
+    document.getElementById(
+        "historyContainer"
+    );
+
+
+    /*
+       If customer is logged out,
+       history must be empty.
+    */
+
+    if(!loggedIn){
+
+        container.innerHTML = `
+
+            <div class="order-card">
+
+                <h3>
+                    🔐 Login Required
+                </h3>
+
+                <p style="margin-top:10px;">
+                    Login to see your order history.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const history =
+    JSON.parse(
+        sessionStorage.getItem(
+            "jeemellyHistory"
+        )
+    ) || [];
+
+
+    if(history.length === 0){
+
+        container.innerHTML = `
+
+            <div class="order-card">
+
+                <h3>
+                    📭 No Order History
+                </h3>
+
+                <p style="margin-top:10px;">
+                    You have not placed an order
+                    during this login session.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+    history.map(order => `
+
+        <div class="order-card">
+
+            <h3>
+                📦 Order #${order.orderNumber}
+            </h3>
+
+            <p style="margin-top:10px;">
+                Date:
+                ${order.date}
+            </p>
+
+            <p style="margin-top:10px;">
+                Payment:
+                ${order.payment}
+            </p>
+
+            <p style="margin-top:10px;">
+                <b>Products:</b>
+            </p>
+
+            <p style="margin-top:5px;">
+
+                ${
+                    order.items
+                    .map(item =>
+                        ${item.name} × ${item.quantity}
+                    )
+                    .join("<br>")
+                }
+
+            </p>
+
+            <div class="order-total">
+
+                Total:
+                ₱${order.total.toLocaleString()}
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =====================================================
+   DISPLAY TRACK ORDER
+===================================================== */
+
+function displayTrack(){
+
+    const container =
+    document.getElementById(
+        "trackContainer"
+    );
+
+
+    if(!loggedIn){
+
+        container.innerHTML = `
+
+            <div class="track-card">
+
+                <h3>
+                    🔐 Login Required
+                </h3>
+
+                <p style="margin-top:10px;">
+                    Login to track your order.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const order =
+    JSON.parse(
+        sessionStorage.getItem(
+            "jeemellyTrack"
+        )
+    );
+
+
+    if(!order){
+
+        container.innerHTML = `
+
+            <div class="track-card">
+
+                <h3>
+                    📦 No Active Order
+                </h3>
+
+                <p style="margin-top:10px;">
+                    Your tracking information
+                    will appear after checkout.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML = `
+
+        <div class="track-card">
+
+            <p>
+                Order Number
+            </p>
+
+            <div class="track-number">
+                ${order.orderNumber}
+            </div>
+
+
+            <span class="status">
+                ${order.status}
+            </span>
+
+
+            <div class="progress">
+
+                <div class="progress-bar">
+                </div>
+
+            </div>
+
+
+            <p>
+                🛍️ Order Received
+            </p>
+
+            <p style="margin-top:10px;">
+                👩‍💼 Preparing your order
+            </p>
+
+            <p style="margin-top:10px;">
+                🚚 Delivery will follow
+            </p>
+
+
+            <hr style="margin:20px 0;">
+
+
+            <p>
+                <b>Customer:</b>
+                ${order.customer}
+            </p>
+
+
+            <p style="margin-top:8px;">
+                <b>Total:</b>
+                ₱${order.total.toLocaleString()}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logoutCustomer(){
+
+    const confirmLogout =
+    confirm(
+
+        "Are you sure you want to logout?\n\n" +
+
+        "Your following customer data will be cleared:\n\n" +
+
+        "🛒 Cart\n" +
+        "📦 Order History\n" +
+        "🚚 Track Order\n" +
+        "🔐 Login Session\n\n" +
+
+        "This cannot be undone."
+
+    );
+
+
+    if(!confirmLogout){
+
+        return;
+
+    }
+
+
+    /*
+       CLEAR CART
+    */
+
+    cart = [];
+
+    updateCart();
+
+
+    /*
+       CLEAR CUSTOMER SESSION
+    */
+
+    sessionStorage.removeItem(
+        "jeemellyLoggedIn"
+    );
+
+
+    /*
+       CLEAR ORDER HISTORY
+    */
+
+    sessionStorage.removeItem(
+        "jeemellyHistory"
+    );
+
+
+    /*
+       CLEAR TRACK ORDER
+    */
+
+    sessionStorage.removeItem(
+        "jeemellyTrack"
+    );
+
+
+    /*
+       CLEAR SIGN-UP SESSION
+       FOR A FRESH CUSTOMER SESSION
+    */
+
+    sessionStorage.removeItem(
+        "signupName"
+    );
+
+    sessionStorage.removeItem(
+        "signupUsername"
+    );
+
+    sessionStorage.removeItem(
+        "signupPassword"
+    );
+
+
+    loggedIn = false;
+
+
+    /*
+       CLEAR TRACK DISPLAY
+    */
+
+    displayTrack();
+
+
+    /*
+       CLEAR HISTORY DISPLAY
+    */
+
+    displayHistory();
+
+
+    /*
+       CLOSE CART
+    */
+
+    closeCart();
+
+
+    /*
+       CLOSE CHECKOUT
+    */
+
+    closeCheckout();
+
+
+    alert(
+
+        "You have successfully logged out. 💗\n\n" +
+
+        "Cart, Order History and Track Order " +
+        "have all been cleared."
+
+    );
+
+}
+
+
+/* =====================================================
+   LOGIN BUTTON AFTER LOGIN
+===================================================== */
+
+function updateLoginButton(){
+
+    const button =
+    document.querySelector(
+        ".login-small"
+    );
+
+
+    if(loggedIn){
+
+        button.textContent =
+        "Logout";
+
+        button.onclick =
+        logoutCustomer;
+
+    }else{
+
+        button.textContent =
+        "Login / Sign Up";
+
+        button.onclick =
+        openLogin;
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+window.addEventListener(
+    "load",
+    function(){
+
+        displayProducts();
+
+        updateCart();
+
+        displayHistory();
+
+        displayTrack();
+
+        updateLoginButton();
+
+    }
+);
+
+
+/* =====================================================
+   UPDATE LOGIN BUTTON WHEN LOGIN
+===================================================== */
+
+const originalLoginCustomer =
+loginCustomer;
+
+loginCustomer = function(){
+
+    originalLoginCustomer();
+
+    if(loggedIn){
+
+        updateLoginButton();
+
+    }
+
+};
+
+
+/* =====================================================
+   UPDATE LOGIN BUTTON WHEN SIGNUP
+===================================================== */
+
+const originalSignupCustomer =
+signupCustomer;
+
+signupCustomer = function(){
+
+    originalSignupCustomer();
+
+    if(loggedIn){
+
+        updateLoginButton();
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
