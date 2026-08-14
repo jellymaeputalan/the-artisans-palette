@@ -1,0 +1,3656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Artisan's Palette</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:#f6efe5;
+    color:#29221c;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#17120e;
+    color:white;
+    padding:13px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    box-shadow:0 4px 15px #0005;
+}
+
+.logo{
+    color:#e8b85b;
+    font-family:Georgia,serif;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:8px 10px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+nav a:hover{
+    background:#d49a3a;
+}
+
+.header-actions{
+    display:flex;
+    gap:6px;
+}
+
+.header-actions button{
+    border:0;
+    padding:9px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cartBtn{
+    background:white;
+}
+
+.loginBtn{
+    background:#d49a3a;
+    color:white;
+}
+
+.logoutBtn{
+    background:#9b3f34;
+    color:white;
+}
+
+/* ================= ADVERTISEMENT ================= */
+
+.ad{
+    background:#4b2d1b;
+    color:white;
+    padding:10px;
+    overflow:hidden;
+}
+
+.ad span{
+    display:block;
+    white-space:nowrap;
+    animation:moveAd 13s linear infinite;
+}
+
+@keyframes moveAd{
+    from{transform:translateX(100%);}
+    to{transform:translateX(-100%);}
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:600px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+
+    background:
+    linear-gradient(#17120e99,#17120ed9),
+    url("https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+
+    animation:gallery 9s ease-in-out infinite alternate;
+}
+
+@keyframes gallery{
+    from{
+        background-size:100% auto;
+    }
+    to{
+        background-size:115% auto;
+    }
+}
+
+.hero-content{
+    max-width:850px;
+    padding:25px;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:60px;
+}
+
+.hero h1 span{
+    color:#e8b85b;
+}
+
+.hero p{
+    font-size:19px;
+    line-height:1.7;
+    margin-top:15px;
+}
+
+.shopButton{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 28px;
+    background:#d49a3a;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+    padding:70px 6%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.title h2{
+    color:#4b2d1b;
+    font-family:Georgia,serif;
+    font-size:38px;
+}
+
+.title p{
+    color:#777;
+    margin-top:8px;
+}
+
+/* ================= INTRO ================= */
+
+.intro{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* ================= FEATURED ================= */
+
+.featured{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.feature{
+    background:white;
+    padding:15px;
+    border-radius:20px;
+    box-shadow:0 7px 20px #0002;
+    animation:float 4s infinite ease-in-out;
+}
+
+.feature:nth-child(2){
+    animation-delay:1s;
+}
+
+.feature:nth-child(3){
+    animation-delay:2s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.feature img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.feature h3{
+    padding:14px 5px 5px;
+}
+
+/* ================= SEARCH ================= */
+
+.search{
+    max-width:800px;
+    margin:0 auto 25px;
+    display:flex;
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 5px 15px #0002;
+}
+
+.search input{
+    flex:1;
+    border:0;
+    outline:0;
+    padding:15px 20px;
+}
+
+.search button{
+    border:0;
+    background:#4b2d1b;
+    color:white;
+    padding:0 20px;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.categories button{
+    border:1px solid #d49a3a;
+    background:white;
+    color:#4b2d1b;
+    padding:9px 15px;
+    margin:4px;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.categories button.active,
+.categories button:hover{
+    background:#d49a3a;
+    color:white;
+}
+
+/* ================= PRODUCTS ================= */
+
+.product-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(210px,1fr));
+    gap:22px;
+}
+
+.product{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 6px 18px #0002;
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-7px);
+}
+
+.product img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-info h3{
+    color:#4b2d1b;
+    margin-bottom:7px;
+}
+
+.product-info p{
+    color:#777;
+    font-size:14px;
+    min-height:38px;
+}
+
+.price{
+    display:block;
+    color:#b56e00;
+    font-size:19px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.addButton{
+    width:100%;
+    padding:11px;
+    border:0;
+    border-radius:9px;
+    background:#4b2d1b;
+    color:white;
+    cursor:pointer;
+}
+
+.addButton:hover{
+    background:#d49a3a;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    background:#ebe0d0;
+}
+
+.story{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    line-height:1.8;
+}
+
+.people{
+    max-width:800px;
+    margin:40px auto 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.person{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px #0002;
+}
+
+.person img{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.person h3{
+    margin-top:12px;
+    color:#4b2d1b;
+}
+
+/* ================= BENEFITS ================= */
+
+.benefits{
+    display:grid;
+    grid-template-columns:
+    repeat(4,1fr);
+    gap:20px;
+}
+
+.benefit{
+    background:white;
+    padding:28px 18px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 5px 15px #0002;
+}
+
+.benefit .icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.benefit h3{
+    color:#4b2d1b;
+    margin-bottom:8px;
+}
+
+/* ================= CUSTOMER ACCOUNT ================= */
+
+.customerAccount{
+    background:#f0e5d5;
+}
+
+.accountBox{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 20px #0002;
+}
+
+.accountInfo{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding-bottom:20px;
+    border-bottom:1px solid #ddd;
+}
+
+.accountInfo h3{
+    color:#4b2d1b;
+}
+
+.accountHistory{
+    margin-top:20px;
+}
+
+.orderCard{
+    padding:18px;
+    margin-bottom:15px;
+    border-radius:12px;
+    background:#f7f0e5;
+    border-left:5px solid #d49a3a;
+}
+
+.orderCard h4{
+    color:#4b2d1b;
+}
+
+.orderCard button{
+    margin-top:10px;
+    border:0;
+    background:#4b2d1b;
+    color:white;
+    padding:9px 13px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.emptyHistory{
+    text-align:center;
+    color:#888;
+    padding:30px;
+}
+
+/* ================= SELLER ================= */
+
+.sellerArea{
+    background:#ded0bc;
+}
+
+.sellerPanel{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 20px #0002;
+}
+
+.sellerTop{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.sellerLoginButton{
+    background:#4b2d1b;
+    color:white;
+    border:0;
+    padding:11px 17px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.sellerTableWrap{
+    overflow-x:auto;
+}
+
+.sellerTable{
+    width:100%;
+    border-collapse:collapse;
+    min-width:800px;
+}
+
+.sellerTable th{
+    background:#4b2d1b;
+    color:white;
+    padding:13px;
+    text-align:left;
+}
+
+.sellerTable td{
+    padding:13px;
+    border-bottom:1px solid #ddd;
+}
+
+.status{
+    background:#e8b85b;
+    padding:6px 9px;
+    border-radius:15px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* ================= TRACKING ================= */
+
+.tracking{
+    background:#17120e;
+    color:white;
+}
+
+.tracking .title h2{
+    color:#e8b85b;
+}
+
+.trackingBox{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+}
+
+.trackingBox input{
+    width:70%;
+    padding:14px;
+    border:0;
+    border-radius:9px;
+}
+
+.trackingBox button{
+    padding:14px 18px;
+    border:0;
+    border-radius:9px;
+    background:#e8b85b;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#trackingResult{
+    margin-top:25px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    background:#ebe0d0;
+}
+
+.contactGrid{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:
+    repeat(4,1fr);
+    gap:20px;
+}
+
+.contactCard{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 15px #0002;
+}
+
+.contactCard h3{
+    color:#4b2d1b;
+    margin-bottom:10px;
+}
+
+.contactCard a{
+    color:#b56e00;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#17120e;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer h2{
+    color:#e8b85b;
+    font-family:Georgia,serif;
+}
+
+/* ================= CART ================= */
+
+.cart{
+    position:fixed;
+    right:-420px;
+    top:0;
+    height:100vh;
+    width:400px;
+    max-width:90%;
+    background:white;
+    z-index:5000;
+    padding:25px;
+    box-shadow:-5px 0 20px #0005;
+    transition:.4s;
+    overflow-y:auto;
+}
+
+.cart.open{
+    right:0;
+}
+
+.cartHeader{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #ddd;
+    padding-bottom:15px;
+}
+
+.close{
+    border:0;
+    width:33px;
+    height:33px;
+    border-radius:50%;
+    background:#4b2d1b;
+    color:white;
+    cursor:pointer;
+}
+
+.cartItem{
+    display:flex;
+    gap:10px;
+    padding:15px 0;
+    border-bottom:1px solid #ddd;
+}
+
+.cartItem img{
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.cartInfo{
+    flex:1;
+}
+
+.quantity{
+    display:flex;
+    gap:7px;
+    align-items:center;
+    margin-top:7px;
+}
+
+.quantity button{
+    width:25px;
+    height:25px;
+    border:0;
+    background:#4b2d1b;
+    color:white;
+    border-radius:5px;
+}
+
+.remove{
+    border:0;
+    background:none;
+    color:#c0392b;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+.cartTotal{
+    text-align:right;
+    font-size:21px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.checkout{
+    width:100%;
+    padding:14px;
+    border:0;
+    background:#d49a3a;
+    color:white;
+    border-radius:9px;
+    cursor:pointer;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+/* ================= MODALS ================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:8000;
+    background:#000b;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modalBox{
+    width:430px;
+    max-width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+}
+
+.modalBox h2{
+    text-align:center;
+    color:#4b2d1b;
+    font-family:Georgia,serif;
+    margin-bottom:15px;
+}
+
+.modalBox input,
+.modalBox select{
+    width:100%;
+    padding:13px;
+    margin:6px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.modalBox button{
+    width:100%;
+    padding:13px;
+    margin-top:8px;
+    border:0;
+    border-radius:8px;
+    background:#4b2d1b;
+    color:white;
+    cursor:pointer;
+}
+
+.modalBox .goldButton{
+    background:#d49a3a;
+}
+
+.modalBox .cancel{
+    background:#ddd;
+    color:#222;
+}
+
+.loginIcon{
+    font-size:50px;
+    text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    header{
+        flex-wrap:wrap;
+    }
+
+    nav{
+        order:3;
+        width:100%;
+    }
+
+    .featured{
+        grid-template-columns:1fr;
+    }
+
+    .benefits{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .contactGrid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:39px;
+    }
+
+    .people{
+        grid-template-columns:1fr;
+    }
+
+    .benefits,
+    .contactGrid{
+        grid-template-columns:1fr;
+    }
+
+    .product-grid{
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+    }
+
+    .product img{
+        height:150px;
+    }
+
+    .cart{
+        width:100%;
+        max-width:100%;
+    }
+
+    .trackingBox input{
+        width:100%;
+        margin-bottom:8px;
+    }
+
+    .trackingBox button{
+        width:100%;
+    }
+
+    .accountInfo{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================================================
+HEADER
+================================================== -->
+
+<header>
+
+<div class="logo">
+🎨 The Artisan's Palette
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Shop</a>
+<a href="#about">About</a>
+<a href="#myAccount">My Orders</a>
+<a href="#tracking">Track</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="header-actions">
+
+<button class="cartBtn" onclick="openCart()">
+🛒 <span id="cartCount">0</span>
+</button>
+
+<span id="guestArea">
+
+<button class="loginBtn"
+onclick="openCustomerLogin()">
+🔐 Login
+</button>
+
+</span>
+
+<span id="customerArea"
+style="display:none;">
+
+<button class="logoutBtn"
+onclick="customerLogout()">
+🚪 Logout
+</button>
+
+</span>
+
+</div>
+
+</header>
+
+
+<!-- ==================================================
+ADVERTISEMENT
+================================================== -->
+
+<div class="ad">
+
+<span>
+🎨 ART WEEK PROMO! • Quality art materials •
+Painting supplies • Drawing tools • Affordable prices •
+Shop at The Artisan's Palette!
+</span>
+
+</div>
+
+
+<!-- ==================================================
+HOME
+================================================== -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Create Your <span>Masterpiece</span>
+</h1>
+
+<p>
+Welcome to The Artisan's Palette,
+your creative destination for drawing,
+painting and art materials.
+</p>
+
+<a href="#products"
+class="shopButton">
+🎨 Shop Now
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+INTRODUCTION
+================================================== -->
+
+<section>
+
+<div class="title">
+
+<h2>Welcome, Artist!</h2>
+
+<p>
+Where imagination becomes art.
+</p>
+
+</div>
+
+<div class="intro">
+
+<p>
+The Artisan's Palette is an art-material business
+designed for students, beginners, hobbyists and
+artists who need accessible and creative supplies.
+</p>
+
+<br>
+
+<p>
+From colors and pencils to canvas and painting
+materials, we bring creative tools together in one
+convenient online shop.
+</p>
+
+<br>
+
+<p>
+<strong>
+✨ Customers can browse products and add items
+to the cart without logging in.
+Checkout requires Login or Sign Up.
+</strong>
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+FEATURED
+================================================== -->
+
+<section>
+
+<div class="title">
+
+<h2>✨ Featured Products</h2>
+
+<p>
+Popular materials for your artwork.
+</p>
+
+</div>
+
+<div class="featured">
+
+<div class="feature">
+
+<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85">
+
+<h3>
+🎨 Artist Painting Set
+</h3>
+
+</div>
+
+
+<div class="feature">
+
+<img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=900&q=85">
+
+<h3>
+🖌️ Creative Materials
+</h3>
+
+</div>
+
+
+<div class="feature">
+
+<img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=85">
+
+<h3>
+🖼️ Painting Essentials
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+PRODUCTS
+================================================== -->
+
+<section id="products">
+
+<div class="title">
+
+<h2>
+🛍️ Our Art Products
+</h2>
+
+<p>
+20 art products available
+</p>
+
+</div>
+
+
+<div class="search">
+
+<input
+id="searchInput"
+placeholder="🔎 Search products..."
+onkeyup="searchProducts()">
+
+<button onclick="searchProducts()">
+Search
+</button>
+
+</div>
+
+
+<div class="categories">
+
+<button class="active"
+onclick="filterProducts('all',this)">
+All Products
+</button>
+
+<button onclick="filterProducts('color',this)">
+🎨 Colors
+</button>
+
+<button onclick="filterProducts('pencil',this)">
+✏️ Pencils
+</button>
+
+<button onclick="filterProducts('cutter',this)">
+✂️ Cutters
+</button>
+
+<button onclick="filterProducts('canvas',this)">
+🖼️ Canvas
+</button>
+
+<button onclick="filterProducts('paint',this)">
+🖌️ Paint
+</button>
+
+<button onclick="filterProducts('materials',this)">
+📦 Painting Materials
+</button>
+
+</div>
+
+
+<div
+class="product-grid"
+id="productGrid">
+</div>
+
+</section>
+
+
+<!-- ==================================================
+ABOUT
+================================================== -->
+
+<section class="about" id="about">
+
+<div class="title">
+
+<h2>
+🖼️ About The Artisan's Palette
+</h2>
+
+</div>
+
+<div class="story">
+
+<p>
+The Artisan's Palette was created from the idea
+that every person has a creative side waiting
+to be expressed.
+</p>
+
+<br>
+
+<p>
+Our concept is to make art materials easy to find,
+easy to use and accessible for students, beginners,
+hobbyists and artists.
+</p>
+
+<br>
+
+<p>
+We believe that every pencil, brush, canvas and
+color can become the beginning of a beautiful idea.
+</p>
+
+</div>
+
+
+<div class="people">
+
+<div class="person">
+
+<img src=https://cdn.phototourl.com/member/2026-08-13-973d1ea6-54a8-42a1-8abd-faf653c9771a.jpg
+<h3>
+Mary Grace Jabon
+</h3>
+
+<p>
+🎨 Seller & Creative Specialist
+</p>
+
+</div>
+
+
+<div class="person">
+
+<img src=https://cdn.phototourl.com/member/2026-08-13-fa76d72c-f8fa-4d3c-88a1-c49155a090dc.jpg
+<h3>
+Nardo Tubigon
+</h3>
+
+<p>
+🖌️ Seller & Business Manager
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+BENEFITS
+================================================== -->
+
+<section>
+
+<div class="title">
+
+<h2>
+✨ Product Benefits
+</h2>
+
+</div>
+
+<div class="benefits">
+
+<div class="benefit">
+
+<div class="icon">🎨</div>
+
+<h3>
+Quality Supplies
+</h3>
+
+<p>
+Materials for different creative projects.
+</p>
+
+</div>
+
+
+<div class="benefit">
+
+<div class="icon">🔎</div>
+
+<h3>
+Easy Search
+</h3>
+
+<p>
+Find products quickly using the search bar.
+</p>
+
+</div>
+
+
+<div class="benefit">
+
+<div class="icon">🛒</div>
+
+<h3>
+Easy Shopping
+</h3>
+
+<p>
+Add products to your cart with one click.
+</p>
+
+</div>
+
+
+<div class="benefit">
+
+<div class="icon">📦</div>
+
+<h3>
+Order Tracking
+</h3>
+
+<p>
+Track your order using your tracking number.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+CUSTOMER ACCOUNT
+================================================== -->
+
+<section
+class="customerAccount"
+id="myAccount">
+
+<div class="title">
+
+<h2>
+👤 My Customer Account
+</h2>
+
+<p>
+Your personal order history.
+</p>
+
+</div>
+
+
+<div class="accountBox">
+
+<div class="accountInfo">
+
+<div>
+
+<h3 id="loggedCustomer">
+👤 Guest Customer
+</h3>
+
+<p id="accountStatus">
+You are shopping as a guest.
+</p>
+
+</div>
+
+
+<button
+class="loginBtn"
+onclick="openCustomerLogin()">
+
+🔐 Login / Sign Up
+
+</button>
+
+</div>
+
+
+<div class="accountHistory">
+
+<h3>
+📦 My Orders
+</h3>
+
+<div id="myOrders">
+
+<div class="emptyHistory">
+
+🔐 Login to see your order history.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+SELLER AREA
+================================================== -->
+
+<section class="sellerArea">
+
+<div class="title">
+
+<h2>
+👨‍🎨 Seller / Admin Area
+</h2>
+
+<p>
+View customers who purchased products.
+</p>
+
+</div>
+
+
+<div class="sellerPanel">
+
+<div class="sellerTop">
+
+<div>
+
+<h3>
+The Artisan's Palette Orders
+</h3>
+
+<p>
+Mary Grace Jabon & Nardo Tubigon
+</p>
+
+</div>
+
+
+<button
+class="sellerLoginButton"
+onclick="openSellerLogin()">
+
+🔐 Seller Login
+
+</button>
+
+</div>
+
+
+<div
+id="sellerOrders"
+style="display:none;">
+
+<div class="sellerTableWrap">
+
+<table class="sellerTable">
+
+<thead>
+
+<tr>
+
+<th>
+Customer
+</th>
+
+<th>
+Products
+</th>
+
+<th>
+Total
+</th>
+
+<th>
+Tracking
+</th>
+
+<th>
+Date
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="sellerOrderTable">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+TRACKING
+================================================== -->
+
+<section
+class="tracking"
+id="tracking">
+
+<div class="title">
+
+<h2>
+📦 Track My Order
+</h2>
+
+<p style="color:#ddd;">
+Login first to track your own order.
+</p>
+
+</div>
+
+
+<div class="trackingBox">
+
+<input
+id="trackingNumber"
+placeholder="TAP-2026-123456">
+
+<button onclick="trackOrder()">
+Track Order
+</button>
+
+
+<div id="trackingResult">
+
+<div style="
+background:#4b2d1b;
+padding:20px;
+border-radius:15px;
+text-align:center;">
+
+🔐 Please login to track your orders.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+CONTACT
+================================================== -->
+
+<section
+class="contact"
+id="contact">
+
+<div class="title">
+
+<h2>
+📞 Contact Us
+</h2>
+
+<p>
+Let's create something beautiful.
+</p>
+
+</div>
+
+
+<div class="contactGrid">
+
+<div class="contactCard">
+
+<h3>
+📍 Location
+</h3>
+
+<p>
+Philippines
+</p>
+
+</div>
+
+
+<div class="contactCard">
+
+<h3>
+📧 Email
+</h3>
+
+<p>
+theartisanspalette@email.com
+</p>
+
+</div>
+
+
+<div class="contactCard">
+
+<h3>
+📱 Phone
+</h3>
+
+<p>
++63 900 123 4567
+</p>
+
+</div>
+
+
+<div class="contactCard">
+
+<h3>
+🌐 Social Media
+</h3>
+
+<p>
+
+<a href="#">
+Facebook
+</a>
+
+<br><br>
+
+<a href="#">
+Instagram
+</a>
+
+<br><br>
+
+<a href="#">
+TikTok
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+FOOTER
+================================================== -->
+
+<footer>
+
+<h2>
+The Artisan's Palette
+</h2>
+
+<p>
+Where imagination becomes art.
+</p>
+
+<br>
+
+<p>
+Sellers: Mary Grace Jabon & Nardo Tubigon
+</p>
+
+<br>
+
+<p>
+© 2026 The Artisan's Palette
+</p>
+
+</footer>
+
+
+<!-- ==================================================
+CART
+================================================== -->
+
+<div
+class="cart"
+id="cart">
+
+<div class="cartHeader">
+
+<h2>
+🛒 My Cart
+</h2>
+
+<button
+class="close"
+onclick="closeCart()">
+×
+</button>
+
+</div>
+
+
+<div id="cartItems">
+</div>
+
+
+<div class="cartTotal">
+
+Total:
+₱<span id="cartTotal">0</span>
+
+</div>
+
+
+<button
+class="checkout"
+onclick="checkout()">
+
+💳 Checkout / Purchase
+
+</button>
+
+
+<p style="
+text-align:center;
+font-size:12px;
+color:#888;
+margin-top:10px;">
+
+Login or Sign Up is required before checkout.
+
+</p>
+
+</div>
+
+
+<!-- ==================================================
+CUSTOMER LOGIN MODAL
+================================================== -->
+
+<div
+class="modal"
+id="customerLoginModal">
+
+<div class="modalBox">
+
+<div class="loginIcon">
+🎨
+</div>
+
+<h2>
+Customer Login
+</h2>
+
+<p style="text-align:center;">
+Login or create an account to checkout.
+</p>
+
+
+<input
+id="customerUsername"
+type="text"
+placeholder="Enter your name">
+
+
+<input
+id="customerPassword"
+type="password"
+placeholder="Create or enter password">
+
+
+<button onclick="customerLogin()">
+🔐 Login
+</button>
+
+
+<button
+class="goldButton"
+onclick="customerSignUp()">
+
+✨ Sign Up
+
+</button>
+
+
+<p
+id="customerLoginMessage"
+style="
+text-align:center;
+margin-top:10px;">
+</p>
+
+
+<button
+class="cancel"
+onclick="closeCustomerLogin()">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ==================================================
+PURCHASE MODAL
+================================================== -->
+
+<div
+class="modal"
+id="purchaseModal">
+
+<div class="modalBox">
+
+<h2>
+🛍️ Complete Purchase
+</h2>
+
+
+<input
+id="customerName"
+placeholder="Customer Name">
+
+
+<input
+id="customerAddress"
+placeholder="Delivery Address">
+
+
+<input
+id="customerPhone"
+placeholder="Contact Number">
+
+
+<select id="paymentMethod">
+
+<option value="">
+Select Payment Method
+</option>
+
+<option>
+Cash on Delivery
+</option>
+
+<option>
+School Project Demo
+</option>
+
+</select>
+
+
+<div
+id="purchaseSummary"
+style="
+background:#f5eee3;
+padding:15px;
+margin-top:10px;
+border-radius:10px;">
+</div>
+
+
+<button onclick="confirmPurchase()">
+✅ Confirm Purchase
+</button>
+
+
+<button
+class="cancel"
+onclick="closePurchase()">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ==================================================
+SUCCESS MODAL
+================================================== -->
+
+<div
+class="modal"
+id="successModal">
+
+<div
+class="modalBox"
+style="text-align:center;">
+
+<h2>
+🎉 Order Successful!
+</h2>
+
+<p>
+Your order has been placed.
+</p>
+
+
+<div style="
+background:#eee0ca;
+padding:20px;
+border-radius:15px;
+margin:20px 0;">
+
+<p>
+Tracking Number:
+</p>
+
+<h2 id="generatedTracking">
+</h2>
+
+</div>
+
+
+<button onclick="goTracking()">
+📦 Track Order
+</button>
+
+
+<button
+class="cancel"
+onclick="closeSuccess()">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ==================================================
+SELLER LOGIN
+================================================== -->
+
+<div
+class="modal"
+id="sellerLoginModal">
+
+<div class="modalBox">
+
+<h2>
+👨‍🎨 Seller Login
+</h2>
+
+<p style="text-align:center;">
+Seller/Admin access
+</p>
+
+
+<input
+id="sellerUsername"
+value="The Artisans Palette">
+
+
+<input
+id="sellerPassword"
+type="password"
+value= >
+
+
+<button onclick="sellerLogin()">
+🔐 Login
+</button>
+
+
+<button
+class="cancel"
+onclick="closeSellerLogin()">
+
+Close
+
+</button>
+
+
+<p
+id="sellerLoginMessage"
+style="
+text-align:center;
+margin-top:10px;">
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ==================================================
+PRODUCT DATA
+================================================== */
+
+const products = [
+
+{
+name:"Watercolor Set",
+category:"color",
+price:250,
+image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80",
+description:"Beautiful colors for watercolor artwork."
+},
+
+{
+name:"Drawing Pencil Set",
+category:"pencil",
+price:180,
+image:"https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80",
+description:"Graphite pencils for sketching."
+},
+
+{
+name:"Acrylic Paint",
+category:"paint",
+price:320,
+image:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80",
+description:"Rich colors for creative painting."
+},
+
+{
+name:"Artist Canvas",
+category:"canvas",
+price:450,
+image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=800&q=80",
+description:"Canvas surface for paintings."
+},
+
+{
+name:"Paint Brushes",
+category:"materials",
+price:220,
+image:"https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=800&q=80",
+description:"Different brush sizes for painting."
+},
+
+{
+name:"Precision Cutter",
+category:"cutter",
+price:120,
+image:"https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=800&q=80",
+description:"Useful for art and craft projects."
+},
+
+{
+name:"Oil Pastel Set",
+category:"color",
+price:280,
+image:"https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=800&q=80",
+description:"Smooth and colorful oil pastels."
+},
+
+{
+name:"Colored Pencils",
+category:"pencil",
+price:300,
+image:"https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80",
+description:"Colorful pencils for drawing."
+},
+
+{
+name:"Gouache Paint",
+category:"paint",
+price:350,
+image:"https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80",
+description:"Opaque paint for illustrations."
+},
+
+{
+name:"Mini Canvas",
+category:"canvas",
+price:150,
+image:"https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=800&q=80",
+description:"Perfect for small art projects."
+},
+
+{
+name:"Artist Palette",
+category:"materials",
+price:130,
+image:"https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=800&q=80",
+description:"For mixing painting colors."
+},
+
+{
+name:"Wooden Easel",
+category:"materials",
+price:850,
+image:"https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=800&q=80",
+description:"Stable support for artists."
+},
+
+{
+name:"Artist Marker Set",
+category:"color",
+price:380,
+image:"https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=800&q=80",
+description:"Bold markers for illustrations."
+},
+
+{
+name:"Poster Paint",
+category:"paint",
+price:210,
+image:"https://images.unsplash.com/photo-1580136579312-94651dfd596d?auto=format&fit=crop&w=800&q=80",
+description:"Great for school art projects."
+},
+
+{
+name:"Mixing Cups",
+category:"materials",
+price:100,
+image:"https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=800&q=80",
+description:"For mixing painting materials."
+},
+
+{
+name:"Charcoal Pencil",
+category:"pencil",
+price:160,
+image:"https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80",
+description:"Perfect for expressive sketches."
+},
+
+{
+name:"Large Canvas",
+category:"canvas",
+price:750,
+image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=800&q=80",
+description:"Large surface for detailed artwork."
+},
+
+{
+name:"Mini Paint Roller",
+category:"materials",
+price:190,
+image:"https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=800&q=80",
+description:"For creative painting techniques."
+},
+
+{
+name:"Sketch Markers",
+category:"color",
+price:420,
+image:"https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=800&q=80",
+description:"Professional-looking colors."
+},
+
+{
+name:"Complete Art Supply Kit",
+category:"materials",
+price:999,
+image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80",
+description:"Great starter kit for artists."
+}
+
+];
+
+
+/* ==================================================
+VARIABLES
+================================================== */
+
+let cart=[];
+
+let currentCustomer =
+sessionStorage.getItem("currentCustomer");
+
+
+/* ==================================================
+RENDER PRODUCTS
+================================================== */
+
+function renderProducts(){
+
+    const grid =
+    document.getElementById("productGrid");
+
+    grid.innerHTML="";
+
+    products.forEach((p,index)=>{
+
+        grid.innerHTML+=`
+
+        <div
+        class="product"
+        data-category="${p.category}"
+        data-name="${p.name.toLowerCase()}">
+
+        <img
+        src="${p.image}"
+        alt="${p.name}">
+
+        <div class="product-info">
+
+        <h3>
+        ${p.name}
+        </h3>
+
+        <p>
+        ${p.description}
+        </p>
+
+        <span class="price">
+        ₱${p.price.toLocaleString()}
+        </span>
+
+        <button
+        class="addButton"
+        onclick="addToCart(${index})">
+
+        🛒 Add to Cart
+
+        </button>
+
+        </div>
+
+        </div>
+
+        `;
+    });
+}
+
+
+/* ==================================================
+CUSTOMER UI
+================================================== */
+
+function updateCustomerUI(){
+
+    const guestArea =
+    document.getElementById("guestArea");
+
+    const customerArea =
+    document.getElementById("customerArea");
+
+    const loggedCustomer =
+    document.getElementById("loggedCustomer");
+
+    const accountStatus =
+    document.getElementById("accountStatus");
+
+
+    if(currentCustomer){
+
+        guestArea.style.display="none";
+
+        customerArea.style.display="inline";
+
+        loggedCustomer.innerText =
+        "👤 " + currentCustomer;
+
+        accountStatus.innerText =
+        "You are logged in.";
+
+    }else{
+
+        guestArea.style.display="inline";
+
+        customerArea.style.display="none";
+
+        loggedCustomer.innerText =
+        "👤 Guest Customer";
+
+        accountStatus.innerText =
+        "You are shopping as a guest.";
+    }
+}
+
+
+/* ==================================================
+CUSTOMER LOGIN
+================================================== */
+
+function openCustomerLogin(){
+
+    document.getElementById(
+    "customerLoginModal"
+    ).style.display="flex";
+
+}
+
+
+function closeCustomerLogin(){
+
+    document.getElementById(
+    "customerLoginModal"
+    ).style.display="none";
+
+}
+
+
+function customerLogin(){
+
+    const name =
+    document.getElementById(
+    "customerUsername"
+    ).value.trim();
+
+    const password =
+    document.getElementById(
+    "customerPassword"
+    ).value.trim();
+
+    const message =
+    document.getElementById(
+    "customerLoginMessage"
+    );
+
+
+    if(name==="" || password===""){
+
+        message.innerText =
+        "Please enter your name and password.";
+
+        message.style.color="red";
+
+        return;
+    }
+
+
+    currentCustomer=name;
+
+    sessionStorage.setItem(
+    "currentCustomer",
+    name
+    );
+
+
+    updateCustomerUI();
+
+    loadCustomerOrders();
+
+    closeCustomerLogin();
+
+    alert(
+    "✅ Welcome, "+name+"!"
+    );
+}
+
+
+/* ==================================================
+CUSTOMER SIGN UP
+================================================== */
+
+function customerSignUp(){
+
+    const name =
+    document.getElementById(
+    "customerUsername"
+    ).value.trim();
+
+    const password =
+    document.getElementById(
+    "customerPassword"
+    ).value.trim();
+
+    const message =
+    document.getElementById(
+    "customerLoginMessage"
+    );
+
+
+    if(name==="" || password===""){
+
+        message.innerText =
+        "Please enter your name and password.";
+
+        message.style.color="red";
+
+        return;
+    }
+
+
+    currentCustomer=name;
+
+    sessionStorage.setItem(
+    "currentCustomer",
+    name
+    );
+
+
+    updateCustomerUI();
+
+    loadCustomerOrders();
+
+    closeCustomerLogin();
+
+    alert(
+    "🎉 Account created successfully!"
+    );
+}
+
+
+/* ==================================================
+IMPORTANT LOGOUT
+CLEAR CUSTOMER HISTORY + TRACKING + CART
+================================================== */
+
+function customerLogout(){
+
+    /*
+       Remove customer login
+    */
+
+    sessionStorage.removeItem(
+    "currentCustomer"
+    );
+
+
+    /*
+       Remove ALL customer order history
+    */
+
+    sessionStorage.removeItem(
+    "currentCustomerOrders"
+    );
+
+
+    /*
+       Remove current tracking number
+    */
+
+    sessionStorage.removeItem(
+    "currentTracking"
+    );
+
+
+    /*
+       Clear cart
+    */
+
+    cart=[];
+
+    updateCart();
+
+
+    /*
+       Reset customer
+    */
+
+    currentCustomer=null;
+
+
+    /*
+       Update account interface
+    */
+
+    updateCustomerUI();
+
+
+    /*
+       Completely clear My Orders
+    */
+
+    document.getElementById(
+    "myOrders"
+    ).innerHTML=`
+
+    <div class="emptyHistory">
+
+    🔐 Login to see your order history.
+
+    </div>
+
+    `;
+
+
+    /*
+       Completely clear tracking number
+    */
+
+    document.getElementById(
+    "trackingNumber"
+    ).value="";
+
+
+    /*
+       Completely clear tracking result
+    */
+
+    document.getElementById(
+    "trackingResult"
+    ).innerHTML=`
+
+    <div style="
+    background:#4b2d1b;
+    color:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;">
+
+    🔐 Please login to track your orders.
+
+    </div>
+
+    `;
+
+
+    alert(
+    "🚪 Logged out successfully!\n\n"+
+    "Your customer order history, "+
+    "tracking information and cart "+
+    "have been cleared."
+    );
+}
+
+
+/* ==================================================
+CART
+================================================== */
+
+function addToCart(index){
+
+    const product=products[index];
+
+    const existing =
+    cart.find(
+    item=>item.name===product.name
+    );
+
+
+    if(existing){
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+
+            name:product.name,
+            price:product.price,
+            image:product.image,
+            quantity:1
+
+        });
+    }
+
+
+    updateCart();
+
+    openCart();
+
+
+    alert(
+    product.name+
+    " added to your cart!"
+    );
+}
+
+
+function updateCart(){
+
+    const container =
+    document.getElementById(
+    "cartItems"
+    );
+
+    let total=0;
+
+    let count=0;
+
+    container.innerHTML="";
+
+
+    if(cart.length===0){
+
+        container.innerHTML=`
+
+        <div style="
+        text-align:center;
+        padding:30px;
+        color:#888;">
+
+        🛒 Your cart is empty.
+
+        </div>
+
+        `;
+    }
+
+
+    cart.forEach((item,index)=>{
+
+        total +=
+        item.price*item.quantity;
+
+        count += item.quantity;
+
+
+        container.innerHTML+=`
+
+        <div class="cartItem">
+
+        <img src="${item.image}">
+
+        <div class="cartInfo">
+
+        <b>
+        ${item.name}
+        </b>
+
+        <p>
+        ₱${item.price.toLocaleString()}
+        </p>
+
+
+        <div class="quantity">
+
+        <button
+        onclick="changeQuantity(${index},-1)">
+        −
+        </button>
+
+        <span>
+        ${item.quantity}
+        </span>
+
+        <button
+        onclick="changeQuantity(${index},1)">
+        +
+        </button>
+
+        </div>
+
+
+        <button
+        class="remove"
+        onclick="removeItem(${index})">
+
+        Remove
+
+        </button>
+
+        </div>
+
+        </div>
+
+        `;
+    });
+
+
+    document.getElementById(
+    "cartTotal"
+    ).innerText =
+    total.toLocaleString();
+
+
+    document.getElementById(
+    "cartCount"
+    ).innerText =
+    count;
+}
+
+
+function changeQuantity(index,amount){
+
+    cart[index].quantity += amount;
+
+
+    if(cart[index].quantity<=0){
+
+        cart.splice(index,1);
+
+    }
+
+
+    updateCart();
+}
+
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    updateCart();
+}
+
+
+function openCart(){
+
+    document.getElementById(
+    "cart"
+    ).classList.add("open");
+
+}
+
+
+function closeCart(){
+
+    document.getElementById(
+    "cart"
+    ).classList.remove("open");
+
+}
+
+
+/* ==================================================
+CHECKOUT
+================================================== */
+
+function checkout(){
+
+    if(cart.length===0){
+
+        alert(
+        "🛒 Your cart is empty."
+        );
+
+        return;
+    }
+
+
+    /*
+       CHECK LOGIN FIRST
+    */
+
+    if(!currentCustomer){
+
+        closeCart();
+
+        openCustomerLogin();
+
+        document.getElementById(
+        "customerLoginMessage"
+        ).innerText =
+        "🔐 Please Login or Sign Up before checkout.";
+
+        return;
+    }
+
+
+    document.getElementById(
+    "purchaseSummary"
+    ).innerHTML=`
+
+    <b>
+    🛍️ Order Summary
+    </b>
+
+    <br><br>
+
+    ${
+        cart.map(item=>`
+
+        <p>
+
+        ${item.name}
+        × ${item.quantity}
+
+        —
+
+        ₱${(
+        item.price*item.quantity
+        ).toLocaleString()}
+
+        </p>
+
+        `).join("")
+    }
+
+    <hr>
+
+    <br>
+
+    <b>
+
+    Total:
+
+    ₱${
+        cart.reduce(
+            (sum,item)=>
+            sum+
+            item.price*item.quantity,
+            0
+        ).toLocaleString()
+    }
+
+    </b>
+
+    `;
+
+
+    document.getElementById(
+    "purchaseModal"
+    ).style.display="flex";
+}
+
+
+/* ==================================================
+CONFIRM PURCHASE
+================================================== */
+
+function confirmPurchase(){
+
+    if(!currentCustomer){
+
+        closePurchase();
+
+        openCustomerLogin();
+
+        return;
+    }
+
+
+    const name =
+    document.getElementById(
+    "customerName"
+    ).value.trim();
+
+
+    const address =
+    document.getElementById(
+    "customerAddress"
+    ).value.trim();
+
+
+    const phone =
+    document.getElementById(
+    "customerPhone"
+    ).value.trim();
+
+
+    const payment =
+    document.getElementById(
+    "paymentMethod"
+    ).value;
+
+
+    if(
+    name==="" ||
+    address==="" ||
+    phone==="" ||
+    payment===""
+    ){
+
+        alert(
+        "Please complete all information."
+        );
+
+        return;
+    }
+
+
+    /*
+       CREATE TRACKING NUMBER
+    */
+
+    const tracking =
+    "TAP-" +
+    new Date().getFullYear() +
+    "-" +
+    Math.floor(
+        100000 +
+        Math.random()*900000
+    );
+
+
+    /*
+       SAVE TRACKING FOR CURRENT SESSION
+    */
+
+    sessionStorage.setItem(
+    "currentTracking",
+    tracking
+    );
+
+
+    let total=0;
+
+    let productList=[];
+
+
+    cart.forEach(item=>{
+
+        total +=
+        item.price*
+        item.quantity;
+
+        productList.push(
+        item.name+
+        " × "+
+        item.quantity
+        );
+
+    });
+
+
+    const order={
+
+        customerAccount:
+        currentCustomer,
+
+        customerName:
+        name,
+
+        address:
+        address,
+
+        phone:
+        phone,
+
+        payment:
+        payment,
+
+        products:
+        productList,
+
+        total:
+        total,
+
+        tracking:
+        tracking,
+
+        date:
+        new Date().toLocaleString(),
+
+        status:
+        "Order Confirmed"
+
+    };
+
+
+    /*
+       SELLER RECORD
+       REMAINS AFTER CUSTOMER LOGOUT
+    */
+
+    let allOrders =
+    JSON.parse(
+        localStorage.getItem(
+        "artisanAllOrders"
+        )
+    ) || [];
+
+
+    allOrders.push(order);
+
+
+    localStorage.setItem(
+    "artisanAllOrders",
+    JSON.stringify(allOrders)
+    );
+
+
+    /*
+       CUSTOMER SESSION HISTORY
+    */
+
+    let myOrders =
+    JSON.parse(
+        sessionStorage.getItem(
+        "currentCustomerOrders"
+        )
+    ) || [];
+
+
+    myOrders.push(order);
+
+
+    sessionStorage.setItem(
+    "currentCustomerOrders",
+    JSON.stringify(myOrders)
+    );
+
+
+    /*
+       SHOW TRACKING NUMBER
+    */
+
+    document.getElementById(
+    "generatedTracking"
+    ).innerText =
+    tracking;
+
+
+    document.getElementById(
+    "purchaseModal"
+    ).style.display="none";
+
+
+    document.getElementById(
+    "successModal"
+    ).style.display="flex";
+
+
+    /*
+       CLEAR CART
+    */
+
+    cart=[];
+
+    updateCart();
+
+    loadCustomerOrders();
+
+    loadSellerOrders();
+}
+
+
+/* ==================================================
+CUSTOMER HISTORY
+================================================== */
+
+function loadCustomerOrders(){
+
+    const container =
+    document.getElementById(
+    "myOrders"
+    );
+
+
+    if(!currentCustomer){
+
+        container.innerHTML=`
+
+        <div class="emptyHistory">
+
+        🔐 Login to see your order history.
+
+        </div>
+
+        `;
+
+        return;
+    }
+
+
+    const orders =
+    JSON.parse(
+        sessionStorage.getItem(
+        "currentCustomerOrders"
+        )
+    ) || [];
+
+
+    container.innerHTML="";
+
+
+    if(orders.length===0){
+
+        container.innerHTML=`
+
+        <div class="emptyHistory">
+
+        📦 You have no orders yet.
+
+        </div>
+
+        `;
+
+        return;
+    }
+
+
+    orders
+    .slice()
+    .reverse()
+    .forEach(order=>{
+
+        container.innerHTML+=`
+
+        <div class="orderCard">
+
+        <h4>
+        📦 ${order.tracking}
+        </h4>
+
+        <br>
+
+        <p>
+        <b>
+        Products:
+        </b>
+
+        ${order.products.join(", ")}
+        </p>
+
+        <p>
+        <b>
+        Total:
+        </b>
+
+        ₱${order.total.toLocaleString()}
+        </p>
+
+        <p>
+        <b>
+        Date:
+        </b>
+
+        ${order.date}
+        </p>
+
+        <p>
+        <b>
+        Status:
+        </b>
+
+        ${order.status}
+        </p>
+
+
+        <button
+        onclick="quickTrack('${order.tracking}')">
+
+        📦 Track Order
+
+        </button>
+
+        </div>
+
+        `;
+    });
+}
+
+
+/* ==================================================
+TRACK ORDER
+================================================== */
+
+function quickTrack(number){
+
+    if(!currentCustomer){
+
+        openCustomerLogin();
+
+        return;
+    }
+
+
+    document.getElementById(
+    "trackingNumber"
+    ).value=number;
+
+
+    document.getElementById(
+    "tracking"
+    ).scrollIntoView({
+        behavior:"smooth"
+    });
+
+
+    setTimeout(
+    trackOrder,
+    500
+    );
+}
+
+
+function trackOrder(){
+
+    /*
+       CUSTOMER MUST BE LOGGED IN
+    */
+
+    if(!currentCustomer){
+
+        document.getElementById(
+        "trackingResult"
+        ).innerHTML=`
+
+        <div style="
+        background:#4b2d1b;
+        color:white;
+        padding:20px;
+        border-radius:15px;
+        text-align:center;">
+
+        🔐 Please Login or Sign Up first
+        to track your order.
+
+        </div>
+
+        `;
+
+        openCustomerLogin();
+
+        return;
+    }
+
+
+    const number =
+    document.getElementById(
+    "trackingNumber"
+    ).value.trim();
+
+
+    if(number===""){
+
+        alert(
+        "Please enter your tracking number."
+        );
+
+        return;
+    }
+
+
+    /*
+       ONLY CURRENT CUSTOMER'S
+       SESSION ORDERS ARE SEARCHED
+    */
+
+    const orders =
+    JSON.parse(
+        sessionStorage.getItem(
+        "currentCustomerOrders"
+        )
+    ) || [];
+
+
+    const order =
+    orders.find(
+        o =>
+        o.tracking.toUpperCase()
+        ===
+        number.toUpperCase()
+    );
+
+
+    const result =
+    document.getElementById(
+    "trackingResult"
+    );
+
+
+    if(!order){
+
+        result.innerHTML=`
+
+        <div style="
+        background:#4b2d1b;
+        color:white;
+        padding:20px;
+        border-radius:15px;
+        text-align:center;">
+
+        ❌ Tracking number not found
+        in your current account.
+
+        </div>
+
+        `;
+
+        return;
+    }
+
+
+    result.innerHTML=`
+
+    <div style="
+    background:white;
+    color:#29221c;
+    padding:25px;
+    border-radius:18px;
+    text-align:left;">
+
+    <h3 style="
+    color:#4b2d1b;
+    text-align:center;
+    margin-bottom:20px;">
+
+    📦 Order Tracking
+
+    </h3>
+
+
+    <p>
+    <b>
+    Tracking Number:
+    </b>
+
+    ${order.tracking}
+
+    </p>
+
+
+    <p>
+    <b>
+    Customer:
+    </b>
+
+    ${order.customerName}
+
+    </p>
+
+
+    <p>
+    <b>
+    Total:
+    </b>
+
+    ₱${order.total.toLocaleString()}
+
+    </p>
+
+
+    <p>
+    <b>
+    Date:
+    </b>
+
+    ${order.date}
+
+    </p>
+
+
+    <br>
+
+
+    <div style="
+    background:#eee0ca;
+    padding:18px;
+    border-radius:12px;
+    line-height:2;">
+
+    <p>
+    ✅ Order Confirmed
+    </p>
+
+    <p>
+    📦 Preparing Materials
+    </p>
+
+    <p>
+    🚚 Ready for Delivery
+    </p>
+
+    <p>
+    🏠 Out for Delivery
+    </p>
+
+    </div>
+
+    </div>
+
+    `;
+}
+
+
+/* ==================================================
+SELLER LOGIN
+================================================== */
+
+function openSellerLogin(){
+
+    document.getElementById(
+    "sellerLoginModal"
+    ).style.display="flex";
+
+}
+
+
+function closeSellerLogin(){
+
+    document.getElementById(
+    "sellerLoginModal"
+    ).style.display="none";
+
+}
+
+
+function sellerLogin(){
+
+    const username =
+    document.getElementById(
+    "sellerUsername"
+    ).value;
+
+
+    const password =
+    document.getElementById(
+    "sellerPassword"
+    ).value;
+
+
+    const message =
+    document.getElementById(
+    "sellerLoginMessage"
+    );
+
+
+    /*
+       SELLER LOGIN
+    */
+
+    if(
+    username==="The Artisans Palette" &&
+    password==="jade18"
+    ){
+
+        message.innerText =
+        "✅ Seller login successful.";
+
+        message.style.color="green";
+
+
+        document.getElementById(
+        "sellerOrders"
+        ).style.display="block";
+
+
+        loadSellerOrders();
+
+
+        setTimeout(
+        closeSellerLogin,
+        800
+        );
+
+    }else{
+
+        message.innerText =
+        "❌ Incorrect seller login.";
+
+        message.style.color="red";
+    }
+}
+
+
+/* ==================================================
+SELLER ORDERS
+================================================== */
+
+function loadSellerOrders(){
+
+    const table =
+    document.getElementById(
+    "sellerOrderTable"
+    );
+
+
+    const orders =
+    JSON.parse(
+        localStorage.getItem(
+        "artisanAllOrders"
+        )
+    ) || [];
+
+
+    table.innerHTML="";
+
+
+    if(orders.length===0){
+
+        table.innerHTML=`
+
+        <tr>
+
+        <td
+        colspan="6"
+        style="text-align:center;">
+
+        No customer orders yet.
+
+        </td>
+
+        </tr>
+
+        `;
+
+        return;
+    }
+
+
+    orders
+    .slice()
+    .reverse()
+    .forEach(order=>{
+
+        table.innerHTML+=`
+
+        <tr>
+
+        <td>
+        <b>
+        ${order.customerName}
+        </b>
+        </td>
+
+
+        <td>
+        ${order.products.join("<br>")}
+        </td>
+
+
+        <td>
+        ₱${order.total.toLocaleString()}
+        </td>
+
+
+        <td>
+        ${order.tracking}
+        </td>
+
+
+        <td>
+        ${order.date}
+        </td>
+
+
+        <td>
+
+        <span class="status">
+        ${order.status}
+        </span>
+
+        </td>
+
+        </tr>
+
+        `;
+    });
+}
+
+
+/* ==================================================
+SEARCH
+================================================== */
+
+function searchProducts(){
+
+    const search =
+    document.getElementById(
+    "searchInput"
+    ).value.toLowerCase();
+
+
+    document.querySelectorAll(
+    ".product"
+    ).forEach(product=>{
+
+        const name =
+        product.dataset.name;
+
+
+        product.style.display =
+        name.includes(search)
+        ? "block"
+        : "none";
+    });
+}
+
+
+/* ==================================================
+FILTER
+================================================== */
+
+function filterProducts(category,button){
+
+    document.querySelectorAll(
+    ".categories button"
+    ).forEach(btn=>
+    btn.classList.remove("active")
+    );
+
+
+    button.classList.add("active");
+
+
+    document.querySelectorAll(
+    ".product"
+    ).forEach(product=>{
+
+        if(
+        category==="all" ||
+        product.dataset.category===category
+        ){
+
+            product.style.display="block";
+
+        }else{
+
+            product.style.display="none";
+
+        }
+    });
+}
+
+
+/* ==================================================
+MODAL FUNCTIONS
+================================================== */
+
+function closePurchase(){
+
+    document.getElementById(
+    "purchaseModal"
+    ).style.display="none";
+
+}
+
+
+function closeSuccess(){
+
+    document.getElementById(
+    "successModal"
+    ).style.display="none";
+
+}
+
+
+function goTracking(){
+
+    if(!currentCustomer){
+
+        closeSuccess();
+
+        openCustomerLogin();
+
+        return;
+    }
+
+
+    const orders =
+    JSON.parse(
+        sessionStorage.getItem(
+        "currentCustomerOrders"
+        )
+    ) || [];
+
+
+    if(orders.length>0){
+
+        const latest =
+        orders[orders.length-1];
+
+
+        document.getElementById(
+        "trackingNumber"
+        ).value =
+        latest.tracking;
+
+
+        closeSuccess();
+
+
+        document.getElementById(
+        "tracking"
+        ).scrollIntoView({
+            behavior:"smooth"
+        });
+
+
+        setTimeout(
+        trackOrder,
+        500
+        );
+    }
+}
+
+
+/* ==================================================
+CLOSE MODALS WHEN OUTSIDE IS CLICKED
+================================================== */
+
+window.onclick=function(event){
+
+    document.querySelectorAll(
+    ".modal"
+    ).forEach(modal=>{
+
+        if(event.target===modal){
+
+            modal.style.display="none";
+
+        }
+
+    });
+
+};
+
+
+/* ==================================================
+START WEBSITE
+================================================== */
+
+window.onload=function(){
+
+    renderProducts();
+
+    updateCart();
+
+    updateCustomerUI();
+
+    loadCustomerOrders();
+
+};
+
+</script>
+
+</body>
+</html>
